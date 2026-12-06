@@ -20,8 +20,11 @@ for (let f = 0; f < 6; f++) for (const s of ['', '2', "'"]) MOVE_NAMES.push(FACE
 
 // Search nodes spent per cube (phase 1 + phase 2 together). The first solution
 // is normally found within a few thousand nodes; the rest of the budget buys
-// shorter solutions. Calibrated so 10 cubes stay well inside the 60 s wall.
-export const NODES_PER_CUBE = 60000000;
+// shorter solutions. Calibrated so 10 cubes stay well inside the 60 s wall:
+// 20M nodes took 8.3 s on the practice set (avg 19.6 steps, kit 658,015,
+// verified 2026-12-02). 60M was tried for the 29 Nov round and timed out on
+// the 1-core grading machine (60 s wall), so this round reverts to 20M.
+export const NODES_PER_CUBE = 20000000;
 // Nodes a single phase-2 attempt (one phase-1 path, one depth) may spend.
 // Without this, one unpromising path's deep phase-2 tree can eat the whole
 // budget before other phase-1 paths are even tried.
